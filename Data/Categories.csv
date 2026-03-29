@@ -1,0 +1,33 @@
+Marker,Category
+HLA-DRA,Stem Cell / TME / Immune Signaling
+PDL1,Stem Cell / TME / Immune Signaling
+Paxillin Y118,Stem Cell / TME / Immune Signaling
+Src Y416,Stem Cell / TME / Immune Signaling
+VEGFR2 Y951,Stem Cell / TME / Immune Signaling
+STAT3 Y705,PI3K / AKT / mTOR + RAS / MEK / ERK
+JAK2 Y1007 Y1008,Stem Cell / TME / Immune Signaling
+TROP2,Stem Cell / TME / Immune Signaling
+H2AX S139,Cell Cycle and DNA damage
+AR,Hormone Receptor
+Shc Y317,PI3K / AKT / mTOR + RAS / MEK / ERK
+ALK Y1604,PI3K / AKT / mTOR + RAS / MEK / ERK
+Met Y1234 Y1235,Oncogenic RTK
+Ret Y905,PI3K / AKT / mTOR + RAS / MEK / ERK
+PDGFRb Y751,Oncogenic RTK
+FGFR Y653 Y654,Oncogenic RTK
+Ki67,Cell Cycle and DNA damage
+ERK12 T202 Y204,PI3K / AKT / mTOR + RAS / MEK / ERK
+MEK12 S217 S221,PI3K / AKT / mTOR + RAS / MEK / ERK
+EGFR T654,Oncogenic RTK
+EGFR Y1068,Oncogenic RTK
+HER3 Y1289,Oncogenic RTK
+HER2 Y1248,Oncogenic RTK
+HER2,Oncogenic RTK
+Rb S780,Cell Cycle and DNA damage
+FoxM1 T600,Cell Cycle and DNA damage
+S6RP S235 S236,PI3K / AKT / mTOR + RAS / MEK / ERK
+p70S6K T389,PI3K / AKT / mTOR + RAS / MEK / ERK
+4EBP1 S65,PI3K / AKT / mTOR + RAS / MEK / ERK
+mTOR S2448,PI3K / AKT / mTOR + RAS / MEK / ERK
+AKT S473,PI3K / AKT / mTOR + RAS / MEK / ERK
+AKT T308,PI3K / AKT / mTOR + RAS / MEK / ERK

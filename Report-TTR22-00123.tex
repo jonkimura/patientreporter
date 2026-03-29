@@ -1,0 +1,532 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  10pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[]{txfonts}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[left=0cm,right=0cm,top=0cm,bottom=2.5cm]{geometry}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\newenvironment{cols}[1][]{}{}
+
+\newenvironment{col}[1]{\begin{minipage}{#1}\ignorespaces}{%
+\end{minipage}
+\ifhmode\unskip\fi
+\aftergroup\useignorespacesandallpars}
+
+\def\useignorespacesandallpars#1\ignorespaces\fi{%
+#1\fi\ignorespacesandallpars}
+
+\makeatletter
+\def\ignorespacesandallpars{%
+  \@ifnextchar\par
+    {\expandafter\ignorespacesandallpars\@gobble}%
+    {}%
+}
+\makeatother
+\usepackage{tcolorbox}
+\newtcolorbox{mybox}[2]{
+  colback=white,
+  title=#1,
+  colframe=#2,
+  coltext=black,
+  halign=left,
+  boxsep=5pt,
+  arc=4pt}
+\usepackage{fancyhdr}
+\usepackage{lipsum}
+\pagestyle{fancy}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabu}
+\usepackage{setspace}
+\fancyfoot[L]{\color{gray} \footnotesize{\hspace*{0.4cm}Theralink Technologies, Inc.\\\hspace*{0.4cm}CO CLIA \#06D2177270 \\ \hspace*{0.4cm}CA CLIA \#COS-90003315}}
+\fancyfoot[C]{\color{gray} \footnotesize{© 2022 Theralink Technologies, Inc. All rights reserved. Copyright 2022.\\This Report may not be altered modified in any way, stripped of any proprietary notices, copied,\\or redistributed in whole or in part without the prior written consent of Theralink Technologies.}}
+\fancyfoot[R]{\color{gray} \footnotesize{Phone +1-888-847-5472\hspace*{0.4cm} \\Fax +1-720-302-2400\hspace*{0.4cm} \\Email theralink@perthera.com \hspace*{0.4cm}}\\ \color{black} \small{Page \thepage \hspace*{0.4cm}}}
+\usepackage{tcolorbox}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same} % disable monospaced font for URLs
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{\vspace{-2.5em}}
+
+\begin{document}
+
+\definecolor{theralinkblue}{HTML}{004C97}
+\definecolor{theralinkgreen}{HTML}{00A499}
+\definecolor{theralinkorange}{HTML}{E87722}
+
+\tcolorbox[title=My Report,titlebox=invisible,colframe=theralinkgreen,colback=white,boxrule=0mm,arc=0mm]
+
+\begin{cols}
+
+\begin{col}{0.3\textwidth}
+\includegraphics{data/theralink_logo_complete.png}
+
+\end{col}
+
+\begin{col}{0.21\textwidth}
+
+\hfill\break
+
+\end{col}
+
+\begin{col}{0.49\textwidth}
+
+\hypertarget{theralink-report}{%
+\section{TheraLink Report}\label{theralink-report}}
+
+\begin{cols}
+
+\begin{col}{0.5\textwidth}
+
+\begin{tabular}[t]{l>{}l}
+\toprule
+Name & \textbf{Test2 Name2}\\
+DOB & \textbf{6/16/1945}\\
+Sex at Birth & \textbf{Female}\\
+\bottomrule
+\end{tabular}
+
+\end{col}
+
+\begin{col}{0.5\textwidth}
+
+\begin{tabular}[t]{l>{}l}
+\toprule
+MRN & \textbf{MK12345679}\\
+Theralink Id & \textbf{TTR22-00123}\\
+Report Date & \textbf{6/30/2022}\\
+\bottomrule
+\end{tabular}
+
+\end{col}
+
+\end{cols}
+
+\end{col}
+
+\end{cols}
+
+\tcolorbox[title=ProviderLetter,boxrule=0pt, frame empty, colframe=white, colback=white, 
+    boxsep=50pt, top=10pt]
+\fontsize{13}{13}\selectfont
+
+Dear Test Physician, \hfill\break \hfill\break Please find the Theralink
+Assay report for Test2 Name2. \hfill\break We greatly appreciate your
+support and look forward to working with you again. \hfill\break
+\hfill\break Sincerely, \hfill\break
+\includegraphics{data/signature.png} \hfill\break
+
+Carlyne D. Cool, M.D. \hfill\break Medical Director \hfill\break
+Theralink Technologies, Inc. \endtcolorbox
+
+\hfill\break
+\hfill\break
+\hfill\break
+\hfill\break
+\hfill\break
+\hfill\break
+\hfill\break
+\hfill\break
+\hfill\break
+\hfill\break
+\hfill\break
+\hfill\break
+
+\endtcolorbox
+\newpage
+
+\tcolorbox[title=My Report,titlebox=invisible,colframe=theralinkgreen,colback=white,boxrule=0mm,arc=0mm]
+
+\begin{cols}
+
+\begin{col}{0.3\textwidth}
+\includegraphics{data/theralink_logo_complete.png}
+
+\end{col}
+
+\begin{col}{0.21\textwidth}
+
+\hfill\break
+
+\end{col}
+
+\begin{col}{0.49\textwidth}
+
+\hypertarget{theralink-report-1}{%
+\section{TheraLink Report}\label{theralink-report-1}}
+
+\begin{cols}
+
+\begin{col}{0.5\textwidth}
+
+\begin{tabular}[t]{l>{}l}
+\toprule
+Name & \textbf{Test2 Name2}\\
+DOB & \textbf{6/16/1945}\\
+Sex at Birth & \textbf{Female}\\
+\bottomrule
+\end{tabular}
+
+\end{col}
+
+\begin{col}{0.5\textwidth}
+
+\begin{tabular}[t]{l>{}l}
+\toprule
+MRN & \textbf{MK12345679}\\
+Theralink Id & \textbf{TTR22-00123}\\
+Report Date & \textbf{6/30/2022}\\
+\bottomrule
+\end{tabular}
+
+\end{col}
+
+\end{cols}
+
+\end{col}
+
+\end{cols}
+
+\hfill\break
+
+\begin{cols}
+
+\begin{col}{0.49\textwidth}
+
+\tcolorbox[title=Specimen,fonttitle=\bfseries\large,colframe=theralinkblue,colback=white]
+
+\begin{tabu} to \linewidth {>{\raggedright}X>{}l}
+\toprule
+Specimen Id & \textbf{DS-21-05098/A6}\\
+Collection Site & \textbf{Left Parotid}\\
+Specimen Type & \textbf{Biopsy}\\
+Collection Date & \textbf{8/11/2021}\\
+Specimen Received & \textbf{6/23/2022}\\
+\bottomrule
+\end{tabu}
+
+\endtcolorbox
+
+\end{col}
+
+\begin{col}{0.02\textwidth}
+
+\hfill\break
+
+\end{col}
+
+\begin{col}{0.49\textwidth}
+
+\tcolorbox[title=Provider,fonttitle=\bfseries\large,colframe=theralinkblue,colback=white]
+
+\begin{tabu} to \linewidth {>{\raggedright}X>{\raggedright\arraybackslash}p{5cm}}
+\toprule
+Full Name & \textbf{Test Physician}\\
+Account Name & \textbf{Test Health}\\
+Billing Address & \textbf{1325 S Cliff Avenue PO Box 5045, Sioux Falls, SD 57105 USA}\\
+Phone & \textbf{+1 605-977-7000}\\
+\bottomrule
+\end{tabu}
+
+\endtcolorbox
+
+\end{col}
+
+\end{cols}
+
+\tcolorbox[title=Diagnosis and Treatment History,fonttitle=\bfseries\large,colframe=theralinkblue,colback=white]
+
+\begin{cols}
+
+\begin{col}{0.5\textwidth}
+
+\begin{tabular}[t]{l>{\raggedright\arraybackslash}p{6cm}}
+\toprule
+Diagnosis & \textbf{Prostate and Ampullary Carcinoma}\\
+Cancer Stage & \textbf{Stage IV}\\
+Histology & \textbf{Liver w/ Metastatic Carcinoma cons. w/ Breast prim.}\\
+\bottomrule
+\end{tabular}
+
+\end{col}
+
+\begin{col}{0.5\textwidth}
+
+\begin{tabular}[t]{l>{\raggedright\arraybackslash}p{6cm}}
+\toprule
+ER Status & \textbf{Positive}\\
+PR Status & \textbf{Positive}\\
+HER2 & \textbf{Negative 0 NA}\\
+Line of Therapy & \textbf{Abiraterone and Eligard}\\
+\bottomrule
+\end{tabular}
+
+\end{col}
+
+\end{cols}
+
+\endtcolorbox
+
+\tcolorbox[title=Theralink Assay Results,fonttitle=\bfseries\large,colframe=theralinkblue,colback=white]
+
+\begin{center}\includegraphics{Report-TTR22-00123_files/figure-latex/data_plot-1} \end{center}
+
+\begingroup
+\fontsize{7}{2}\selectfont
+
+The Theralink Assay utilizes a Reverse Phase Protein Array (RPPA) panel
+test to quantify the expression of proteins and phosphoproteins.
+Individual biomarkers are reported as a percentage (scaled to the
+Theralink reference population of primary breast tumor samples) and a
+normalized intensity integer (3+, 2+, 1+, 0) that represents normalized
+quadrants of percentages. \endgroup
+
+\endtcolorbox
+
+\endtcolorbox
+
+\newpage
+
+\tcolorbox[title=My Report,titlebox=invisible,colframe=theralinkgreen,colback=white,boxrule=0mm,arc=0mm]
+
+\begin{cols}
+
+\begin{col}{0.3\textwidth}
+\includegraphics{data/theralink_logo_complete.png}
+
+\end{col}
+
+\begin{col}{0.21\textwidth}
+
+\hfill\break
+
+\end{col}
+
+\begin{col}{0.49\textwidth}
+
+\hypertarget{theralink-report-2}{%
+\section{TheraLink Report}\label{theralink-report-2}}
+
+\begin{cols}
+
+\begin{col}{0.5\textwidth}
+
+\begin{tabular}[t]{l>{}l}
+\toprule
+Name & \textbf{Test2 Name2}\\
+DOB & \textbf{6/16/1945}\\
+Sex at Birth & \textbf{Female}\\
+\bottomrule
+\end{tabular}
+
+\end{col}
+
+\begin{col}{0.5\textwidth}
+
+\begin{tabular}[t]{l>{}l}
+\toprule
+MRN & \textbf{MK12345679}\\
+Theralink Id & \textbf{TTR22-00123}\\
+Report Date & \textbf{6/30/2022}\\
+\bottomrule
+\end{tabular}
+
+\end{col}
+
+\end{cols}
+
+\end{col}
+
+\end{cols}
+
+\tcolorbox[title=Comments,fonttitle=\bfseries\large,colframe=theralinkblue,colback=white]Some
+Comments about the results. \endtcolorbox
+
+\tcolorbox[title=Summary of Data,fonttitle=\bfseries\large,colframe=theralinkblue,colback=white]
+
+\begin{center}\includegraphics{Report-TTR22-00123_files/figure-latex/summary_data_plot-1} \end{center}
+
+\endtcolorbox
+
+\endtcolorbox
+
+\newpage
+
+\tcolorbox[title=My Report,titlebox=invisible,colframe=theralinkgreen,colback=white,boxrule=0mm,arc=0mm]
+
+\begin{cols}
+
+\begin{col}{0.3\textwidth}
+\includegraphics{data/theralink_logo_complete.png}
+
+\end{col}
+
+\begin{col}{0.21\textwidth}
+
+\hfill\break
+
+\end{col}
+
+\begin{col}{0.49\textwidth}
+
+\hypertarget{theralink-report-3}{%
+\section{TheraLink Report}\label{theralink-report-3}}
+
+\begin{cols}
+
+\begin{col}{0.5\textwidth}
+
+\begin{tabular}[t]{l>{}l}
+\toprule
+Name & \textbf{Test2 Name2}\\
+DOB & \textbf{6/16/1945}\\
+Sex at Birth & \textbf{Female}\\
+\bottomrule
+\end{tabular}
+
+\end{col}
+
+\begin{col}{0.5\textwidth}
+
+\begin{tabular}[t]{l>{}l}
+\toprule
+MRN & \textbf{MK12345679}\\
+Theralink Id & \textbf{TTR22-00123}\\
+Report Date & \textbf{6/30/2022}\\
+\bottomrule
+\end{tabular}
+
+\end{col}
+
+\end{cols}
+
+\end{col}
+
+\end{cols}
+
+\tcolorbox[title=Data Table,fonttitle=\bfseries\large,colframe=theralinkblue,colback=white]
+
+\begin{center}
+
+\begin{tabular}[t]{>{\raggedright\arraybackslash}p{3in}ll}
+\toprule
+\begingroup\fontsize{11}{13}\selectfont \textbf{Analytes}\endgroup & \begingroup\fontsize{11}{13}\selectfont \textbf{Percentile}\endgroup & \begingroup\fontsize{11}{13}\selectfont \textbf{Interval}\endgroup\\
+\midrule
+\addlinespace[0.3em]
+\multicolumn{3}{l}{\textbf{Cell Cycle and DNA damage}}\\
+\hspace{1em}\textcolor{red}{Rb S780} & \textcolor{red}{88} & \textcolor{red}{3+}\\
+\hspace{1em}\textcolor{blue}{H2AX S139} & \textcolor{blue}{24} & \textcolor{blue}{1+}\\
+\hspace{1em}\textcolor{blue}{Ki67} & \textcolor{blue}{16} & \textcolor{blue}{1+}\\
+\hspace{1em}\textcolor{black}{FoxM1 T600} & \textcolor{black}{7} & \textcolor{black}{0}\\
+\addlinespace[0.3em]
+\multicolumn{3}{l}{\textbf{Hormone Receptor}}\\
+\hspace{1em}\textcolor{blue}{AR} & \textcolor{blue}{25} & \textcolor{blue}{1+}\\
+\addlinespace[0.3em]
+\multicolumn{3}{l}{\textbf{Oncogenic RTK}}\\
+\hspace{1em}\textcolor{pink}{PDGFRb Y751} & \textcolor{pink}{48} & \textcolor{pink}{2+}\\
+\hspace{1em}\textcolor{blue}{FGFR Y653 Y654} & \textcolor{blue}{30} & \textcolor{blue}{1+}\\
+\hspace{1em}\textcolor{blue}{Met Y1234 Y1235} & \textcolor{blue}{20} & \textcolor{blue}{1+}\\
+\hspace{1em}\textcolor{blue}{EGFR T654} & \textcolor{blue}{13} & \textcolor{blue}{1+}\\
+\hspace{1em}\textcolor{blue}{EGFR Y1068} & \textcolor{blue}{12} & \textcolor{blue}{1+}\\
+\hspace{1em}\textcolor{blue}{HER3 Y1289} & \textcolor{blue}{11} & \textcolor{blue}{1+}\\
+\hspace{1em}\textcolor{black}{HER2 Y1248} & \textcolor{black}{10} & \textcolor{black}{0}\\
+\hspace{1em}\textcolor{black}{HER2} & \textcolor{black}{9} & \textcolor{black}{0}\\
+\addlinespace[0.3em]
+\multicolumn{3}{l}{\textbf{PI3K / AKT / mTOR + RAS / MEK / ERK}}\\
+\hspace{1em}\textcolor{pink}{ALK Y1604} & \textcolor{pink}{56} & \textcolor{pink}{2+}\\
+\hspace{1em}\textcolor{pink}{Shc Y317} & \textcolor{pink}{56} & \textcolor{pink}{2+}\\
+\hspace{1em}\textcolor{pink}{MEK12 S217 S221} & \textcolor{pink}{55} & \textcolor{pink}{2+}\\
+\hspace{1em}\textcolor{pink}{Ret Y905} & \textcolor{pink}{50} & \textcolor{pink}{2+}\\
+\hspace{1em}\textcolor{blue}{STAT3 Y705} & \textcolor{blue}{27} & \textcolor{blue}{1+}\\
+\hspace{1em}\textcolor{blue}{ERK12 T202 Y204} & \textcolor{blue}{15} & \textcolor{blue}{1+}\\
+\hspace{1em}\textcolor{black}{S6RP S235 S236} & \textcolor{black}{6} & \textcolor{black}{0}\\
+\hspace{1em}\textcolor{black}{p70S6K T389} & \textcolor{black}{5} & \textcolor{black}{0}\\
+\hspace{1em}\textcolor{black}{4EBP1 S65} & \textcolor{black}{4} & \textcolor{black}{0}\\
+\hspace{1em}\textcolor{black}{mTOR S2448} & \textcolor{black}{3} & \textcolor{black}{0}\\
+\hspace{1em}\textcolor{black}{AKT S473} & \textcolor{black}{2} & \textcolor{black}{0}\\
+\hspace{1em}\textcolor{black}{AKT T308} & \textcolor{black}{1} & \textcolor{black}{0}\\
+\addlinespace[0.3em]
+\multicolumn{3}{l}{\textbf{Stem Cell / TME / Immune Signaling}}\\
+\hspace{1em}\textcolor{red}{PDL1} & \textcolor{red}{91} & \textcolor{red}{3+}\\
+\hspace{1em}\textcolor{blue}{HLA-DRA} & \textcolor{blue}{32} & \textcolor{blue}{1+}\\
+\hspace{1em}\textcolor{blue}{Paxillin Y118} & \textcolor{blue}{30} & \textcolor{blue}{1+}\\
+\hspace{1em}\textcolor{blue}{Src Y416} & \textcolor{blue}{29} & \textcolor{blue}{1+}\\
+\hspace{1em}\textcolor{blue}{VEGFR2 Y951} & \textcolor{blue}{28} & \textcolor{blue}{1+}\\
+\hspace{1em}\textcolor{blue}{JAK2 Y1007 Y1008} & \textcolor{blue}{26} & \textcolor{blue}{1+}\\
+\hspace{1em}\textcolor{blue}{TROP2} & \textcolor{blue}{25} & \textcolor{blue}{1+}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\endtcolorbox
+
+\endtcolorbox
+
+\tcolorbox[title=Disclaimer,boxrule=0pt, frame empty, colframe=white]
+\begingroup
+\fontsize{9}{5}\selectfont
+
+Disclaimer: The Theralink Assay® meets United States standards for
+performance and quality established by the Clinical Laboratory
+Improvements Amendments of 1988 (CLIA).Theralink® is a proprietary
+protein assay based on Reverse Phase Protein Array technology (RPPA).
+The assay was developed and its performance characteristics were
+determined by Theralink Technologies, Inc.~as a laboratory developed
+test (LDT). Theralink® has not been cleared or approved by the US Food
+and Drug Administration. Theralink® is a trademark of Theralink
+Technologies, Inc.~Copyright 2019. \endgroup \endtcolorbox
+
+\end{document}

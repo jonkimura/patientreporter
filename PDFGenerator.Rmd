@@ -1,0 +1,455 @@
+---
+output:
+  pdf_document:
+    keep_tex: true
+    includes:
+      in_header: ["filters/columns.tex", "filters/preamble.tex"]
+    extra_dependencies: ["tcolorbox"]
+geometry: "left=0cm,right=0cm,top=0cm,bottom=2.5cm"
+fontfamily: txfonts
+fontsize: 10pt
+documentclass: article
+params:
+  patientNumber: 1
+  signer_name: "Carlyne D. Cool, M.D."
+  signer_title: "Medical Director"
+
+header-includes:
+  - \usepackage{fancyhdr}       
+  - \usepackage{lipsum}
+  - \pagestyle{fancy}
+  - \usepackage{array}
+  - \usepackage{booktabs}
+  - \usepackage{tabu}
+  - \usepackage{setspace}
+  # ------ DECORATION OF THE FOOTER ------------
+  - \fancyfoot[L]{\color{gray} \footnotesize{\hspace*{0.4cm}Theralink Technologies, Inc.\\\hspace*{0.4cm}CO CLIA \#06D2177270 \\ \hspace*{0.4cm}CA CLIA \#COS-90003315}}
+  - \fancyfoot[C]{\color{gray} \footnotesize{© 2022 Theralink Technologies, Inc. All rights reserved. Copyright 2022.\\This Report may not be altered modified in any way, stripped of any proprietary notices, copied,\\or redistributed in whole or in part without the prior written consent of Theralink Technologies.}}
+  - \fancyfoot[R]{\color{gray} \footnotesize{Phone +1-888-847-5472\hspace*{0.4cm} \\Fax +1-720-302-2400\hspace*{0.4cm} \\Email theralink@perthera.com \hspace*{0.4cm}}\\ \color{black} \small{Page \thepage \hspace*{0.4cm}}}
+  # --------------------------------------------
+---
+
+<!-- Initialization of the datasets and variables -->
+```{r data_load_and_init, include = FALSE}
+library(kableExtra)
+library(knitr)
+library(data.table)
+library(ggplot2)
+library(ggpubr)
+library(ggforce)
+library(patchwork)
+
+source(here::here('R', 'get_color_file.R'))
+source(here::here('R', 'get_patient_data.R'))
+source(here::here('R', 'get_categories.R'))
+
+
+colors <- get_color_file(here::here("Data", "Colors.csv"))
+pdata <- get_patient_data(here::here("Data", "Patient_Data_Output.csv"))
+cnames <- colnames(pdata)
+
+specimen <- c("Specimen Id", "Collection Site", "Specimen Type", 
+              "Collection Date", "Specimen Received")
+provider <- c("Full Name", "Account Name", "Billing Address", "Phone")
+patient <- c("Name", "DOB", "Sex at Birth", "MRN", "Theralink Id", 
+             "Report Date")
+diagnosis <- c("Diagnosis", "Cancer Stage", "Histology", "ER Status", 
+               "PR Status","HER2", "Line of Therapy")
+percentile <- cnames[endsWith(cnames, "Percentile")]
+quartile <- cnames[endsWith(cnames, "Quartile")]
+
+markerCategories <- get_categories(here::here("Data", "Categories.csv"))
+
+```
+
+\definecolor{theralinkblue}{HTML}{004C97}
+\definecolor{theralinkgreen}{HTML}{00A499}
+\definecolor{theralinkorange}{HTML}{E87722}
+
+<!-- ************** Signature Page *****************-->
+
+\tcolorbox[title=My Report,titlebox=invisible,colframe=theralinkgreen,
+            colback=white,boxrule=0mm,arc=0mm]
+
+::::::: {.cols data-latex=""}
+
+:::::: {.col data-latex="{0.3\textwidth}"}
+![](data/theralink_logo_complete.png)
+::::::
+
+:::::: {.col data-latex="{0.21\textwidth}"}
+\hfill\break
+
+::::::
+
+:::::: {.col data-latex="{0.49\textwidth}"}
+TheraLink Report - Breast
+================
+
+:::: {.cols data-latex=""}
+
+::: {.col data-latex="{0.5\textwidth}"}
+
+```{r, ref.label = c("patient_info_table_1"), echo=FALSE}
+```
+:::
+
+::: {.col data-latex="{0.5\textwidth}"}
+
+```{r, ref.label=c("patient_info_table_2"), echo=FALSE}
+```
+:::
+
+::::
+
+:::::: 
+
+:::::::
+
+
+\tcolorbox[title=ProviderLetter,boxrule=0pt, frame empty, colframe=white, 
+            colback=white, boxsep=50pt, top=10pt]
+\fontsize{13}{13}\selectfont
+Dear `r pdata[params$patientNumber, "Full Name"]`,
+\hfill\break
+\hfill\break
+Please find the Theralink Assay report for `r pdata[params$patientNumber, "Name"]`.
+\hfill\break
+We greatly appreciate your support and look forward to working with you again.
+\hfill\break
+\hfill\break
+Sincerely,
+\hfill\break
+![](data/signature.png)
+\hfill\break
+
+`r params$signer_name`
+\hfill\break
+`r params$signer_title`
+\hfill\break
+Theralink Technologies, Inc.
+\endtcolorbox
+
+\hfill\break
+\hfill\break
+\hfill\break
+\hfill\break
+\hfill\break
+\hfill\break
+\hfill\break
+\hfill\break
+\hfill\break
+\hfill\break
+\hfill\break
+\hfill\break
+
+
+\endtcolorbox
+\newpage
+<!-- ************** End Signature Page ******************** -->
+
+
+<!-- ************** Patient Info and Data Page *****************-->
+\tcolorbox[title=My Report,titlebox=invisible,colframe=theralinkgreen,
+            colback=white,boxrule=0mm,arc=0mm]
+
+::::::: {.cols data-latex=""}
+
+:::::: {.col data-latex="{0.3\textwidth}"}
+![](data/theralink_logo_complete.png)
+::::::
+
+:::::: {.col data-latex="{0.21\textwidth}"}
+\hfill\break
+
+<!-- an empty Div (with a white space), serving as
+a column separator -->
+::::::
+
+:::::: {.col data-latex="{0.49\textwidth}"}
+TheraLink Report - Breast
+================
+
+:::: {.cols data-latex=""}
+
+::: {.col data-latex="{0.5\textwidth}"}
+
+```{r patient_info_table_1, echo=FALSE}
+df <- data.frame(Field = patient[1:3], 
+                 Value = as.character(pdata[params$patientNumber, 
+                                            patient[1:3]]))
+df %>%
+  kableExtra::kbl(booktabs = T, align = 'l', col.names = NULL) %>% 
+  kableExtra::column_spec(2, bold = T)
+```
+:::
+
+::: {.col data-latex="{0.5\textwidth}"}
+
+```{r patient_info_table_2, echo=FALSE}
+df <- data.frame(Field = patient[4:6], 
+                 Value = as.character(pdata[params$patientNumber, 
+                                            patient[4:6]]))
+df %>% 
+  kableExtra::kbl(booktabs = T, align = 'l', col.names = NULL, 
+                  row.names = F) %>% 
+  kableExtra::column_spec(2, bold = T)
+```
+:::
+
+::::
+
+:::::: 
+
+:::::::
+
+\hfill\break
+
+:::::: {.cols data-latex=""}
+
+:::: {.col data-latex="{0.49\textwidth}"}
+
+\tcolorbox[title=Specimen,fonttitle=\bfseries\large,colframe=theralinkblue,
+          colback=white,height=3.65cm]
+```{r specimen_table, echo=FALSE}
+df <- data.frame(Fields = specimen, 
+                 Values = as.character(pdata[params$patientNumber, specimen]))
+df %>%
+  kableExtra::kbl(booktabs = T, align = 'l', col.names = NULL, 
+                  row.names = F) %>% 
+  kableExtra::kable_styling(full_width = T) %>%
+  kableExtra::column_spec(2, bold = T)
+```
+
+\endtcolorbox
+
+
+::::
+
+:::: {.col data-latex="{0.02\textwidth}"}
+\hfill\break
+
+<!-- an empty Div (with a white space), serving as
+a column separator -->
+::::
+
+:::: {.col data-latex="{0.49\textwidth}"}
+
+\tcolorbox[title=Provider,fonttitle=\bfseries\large,
+        colframe=theralinkblue,colback=white,height=3.65cm,bottomtitle=0.75mm]
+```{r provider_table, echo=FALSE}
+df <- data.frame(Fields = provider, 
+                 Values = as.character(pdata[params$patientNumber, provider]))
+df$Values <- gsub("\r\n", " ", df$Values)
+df %>%
+  kableExtra::kbl(booktabs = T, align = 'l', col.names = NULL, 
+                  row.names = F) %>% 
+  kableExtra::kable_styling(full_width = T) %>%
+  kableExtra::column_spec(2, bold = T, width = "5cm") 
+```
+
+\endtcolorbox
+
+::::
+::::::
+
+\tcolorbox[title=Diagnosis and Treatment History,fonttitle=\bfseries\large,
+            colframe=theralinkblue,colback=white]
+
+:::::: {.cols data-latex=""}
+
+:::: {.col data-latex="{0.5\textwidth}"}
+
+```{r diagnosis_table_1, echo=FALSE}
+df <- data.frame(Fields = diagnosis, 
+                 Values = as.character(pdata[params$patientNumber, diagnosis]))
+df$Values <- gsub("\r\n", " ", df$Values)
+df[1:3,] %>%
+  kableExtra::kbl(booktabs = T, align = 'l', col.names = NULL, 
+                  row.names = F) %>% 
+  kableExtra::column_spec(2, bold = T, width = "6cm") 
+```
+::::
+
+:::: {.col data-latex="{0.5\textwidth}"}
+```{r diagnosis_table_2, echo=FALSE}
+df[4:7,] %>%
+  kableExtra::kbl(booktabs = T, align = 'l', col.names = NULL, 
+                  row.names = F) %>% 
+  kableExtra::column_spec(2, bold = T, width = "6cm") 
+```
+::::
+
+::::::
+\endtcolorbox
+
+```{r plot_prepare, echo = FALSE, fig.align='center', fig.dim=c(8, 2.7), warning=FALSE}
+
+source(here::here("R", "data_plot.R"), local = knitr::knit_global())
+source(here::here("R", "make_data_table.R"), local = knitr::knit_global())
+dataTable <- make_data_table(list(
+  psdata = as.vector(pdata[params$patientNumber, percentile]),
+  qsdata = as.vector(pdata[params$patientNumber, quartile]),
+  category = markerCategories))
+
+gR <- graph_plot(dataTable)
+
+cats <- sort(unique(dataTable$Category))
+g1 <- graph_plot(dataTable[dataTable$Category %in% cats[1:3],])
+g2 <- graph_plot(dataTable[dataTable$Category %in% cats[4:6],])
+mainplot <- g1 + g2 + patchwork::plot_layout(guides = "collect")
+```
+
+\tcolorbox[title=Highly Activated Analytes,fonttitle=\bfseries\large,
+            colframe=theralinkblue,colback=white]
+
+```{r summary_data_plot, echo = FALSE, fig.align='center', fig.dim=c(4, 1.5), warning=FALSE}
+
+dt <- dataTable[dataTable$Interval %in% c("2+", "3+"), ]
+dt$Category <- "Top-scoring Analytes"
+gR <- graph_plot(dt, ordered = T)
+gR
+```
+
+\endtcolorbox
+
+
+\tcolorbox[title=Theralink Assay Results,fonttitle=\bfseries\large,
+            colframe=theralinkblue,colback=white]
+```{r data_plot, echo = FALSE, fig.align='center', fig.dim=c(8, 2.7), warning=FALSE}
+mainplot
+```
+
+
+\begingroup
+\fontsize{7}{2}\selectfont
+The Theralink Assay utilizes a Reverse Phase Protein Array (RPPA) panel test to quantify the expression of proteins and phosphoproteins. Individual biomarkers are reported as a percentage (scaled to the Theralink reference population of primary breast tumor samples) and a normalized intensity integer (3+, 2+, 1+, 0) that represents normalized quadrants of percentages.
+\endgroup
+
+\endtcolorbox
+
+\endtcolorbox
+
+\newpage
+<!-- ************** End Patient Info and Data Page *****************-->
+
+
+<!-- ************** Static Data Page *****************-->
+
+\tcolorbox[title=My Report,titlebox=invisible,colframe=theralinkgreen,
+          colback=white,boxrule=0mm,arc=0mm]
+
+::::::: {.cols data-latex=""}
+
+:::::: {.col data-latex="{0.3\textwidth}"}
+![](data/theralink_logo_complete.png)
+::::::
+
+:::::: {.col data-latex="{0.21\textwidth}"}
+\hfill\break
+
+<!-- an empty Div (with a white space), serving as
+a column separator -->
+::::::
+
+:::::: {.col data-latex="{0.49\textwidth}"}
+TheraLink Report - Breast
+================
+
+:::: {.cols data-latex=""}
+
+::: {.col data-latex="{0.5\textwidth}"}
+
+```{r, ref.label = c("patient_info_table_1"), echo=FALSE}
+```
+:::
+
+::: {.col data-latex="{0.5\textwidth}"}
+
+```{r, ref.label = c("patient_info_table_2"), echo=FALSE}
+```
+:::
+
+::::
+
+:::::: 
+
+:::::::
+
+
+
+\tcolorbox[title=Comments,fonttitle=\bfseries\large,colframe=theralinkblue,
+          colback=white]
+Some Comments about the results.
+\endtcolorbox
+
+\endtcolorbox
+
+
+\newpage
+<!-- ************** End Static Data Page *****************-->
+
+<!-- ************** Data Table Page *****************-->
+\tcolorbox[title=My Report,titlebox=invisible,colframe=theralinkgreen,
+            colback=white,boxrule=0mm,arc=0mm]
+
+::::::: {.cols data-latex=""}
+
+:::::: {.col data-latex="{0.3\textwidth}"}
+![](data/theralink_logo_complete.png)
+::::::
+
+:::::: {.col data-latex="{0.21\textwidth}"}
+\hfill\break
+
+<!-- an empty Div (with a white space), serving as
+a column separator -->
+::::::
+
+:::::: {.col data-latex="{0.49\textwidth}"}
+TheraLink Report - Breast
+================
+
+:::: {.cols data-latex=""}
+
+::: {.col data-latex="{0.5\textwidth}"}
+
+```{r, ref.label = c("patient_info_table_1"), echo=FALSE}
+```
+:::
+
+::: {.col data-latex="{0.5\textwidth}"}
+
+```{r, ref.label = c("patient_info_table_2"), echo=FALSE}
+```
+:::
+
+::::
+
+:::::: 
+
+:::::::
+\tcolorbox[title=Data Table,fonttitle=\bfseries\large,
+            colframe=theralinkblue,colback=white]
+\begin{center}
+```{r, echo = FALSE}
+source(here::here("R", "get_data_table.R"))
+get_data_table(dataTable)
+  
+```
+\end{center}
+\endtcolorbox
+
+\endtcolorbox
+
+\tcolorbox[title=Disclaimer,boxrule=0pt, frame empty, colframe=white]
+\begingroup
+\fontsize{9}{5}\selectfont
+Disclaimer: The Theralink Assay® meets United States standards for performance and quality established by the Clinical Laboratory
+Improvements Amendments of 1988 (CLIA).Theralink® is a proprietary protein assay based on Reverse Phase Protein Array technology
+(RPPA). The assay was developed and its performance characteristics were determined by Theralink Technologies, Inc. as a laboratory
+developed test (LDT). Theralink® has not been cleared or approved by the US Food and Drug Administration.
+Theralink® is a trademark of Theralink Technologies, Inc. Copyright 2019.
+\endgroup
+\endtcolorbox
+
